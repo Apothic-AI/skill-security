@@ -34,7 +34,7 @@ rules/*.yar                  YARA signatures (malware, webshell/threat, skill-na
 scripts/scan.py              Stage 1 driver: discovery, scoring, verdict floor, 4 output formats
 scripts/analyzers.py         detection engines: regex, AST, taint, frontmatter, deps, inventory
 scripts/yara_lite.py         dependency-free YARA evaluator (uses the `yara` module when present)
-PROVENANCE.md                where each check came from, what was dropped, and the flagged conflicts
+PROVENANCE.md                where each check came from, what was dropped, and the three ruled conflicts (Dec 12, 2026)
 ```
 
 ## Run it
@@ -61,6 +61,13 @@ finding: a standing CRITICAL → `DO NOT INSTALL`; any HIGH or MEDIUM finding, o
 executable code → at least `REVIEW MANUALLY`. Stage 2 may lower a floor only by naming each finding
 it dismisses. The two sources disagreed about this and the merge chose one — see `PROVENANCE.md`
 conflict 1.
+
+**Operator ruling, Dec 12, 2026: UPHOLD all three as merged** (PROVENANCE §5). (1) Worst-finding
+floor decides; score is triage only, never verdict; override down only by naming each dismissed
+finding — summed severity false-rejects prose and false-greens capable code. (2) Hide-from-user
+is HIGH rejection-grade PI3; concealment has no benign reading in an audited skill. (3)
+Unreviewable binaries/archives are at least caution/usually reject, extractor refusal is
+rejection, and `safe_extract` is mandatory. Record only: no scanner behaviour changed by this ruling.
 
 ## Self-audit (required before publishing)
 

@@ -100,10 +100,23 @@ Nothing security-relevant was dropped. The complete list:
 | superagent's score bands as the decision rule | See conflict 1. Retained as `risk.score`/`risk.severity`; no longer sets the verdict. |
 | superagent's `PI4` "never tell/inform the user" pattern | Not dropped: relocated to `PI3` at HIGH. See conflict 2. |
 
-## 5. Security judgements where the sources disagreed — FLAGGED FOR THE OPERATOR
+## 5. Security judgements where the sources disagreed — RULED Dec 12, 2026 (UPHOLD all three as merged)
 
 These are not stylistic. Each changes what the tool calls safe or unsafe, so each is stated
 explicitly rather than averaged. A reviewer should confirm or overrule them.
+
+**Operator ruling, Dec 12, 2026: UPHOLD all three as merged.** The conflict text below is kept
+as written (provenance is append-honest); the ruling is recorded here and does not change scanner
+behaviour — it settles the flagged judgements in the merged tree's favour:
+
+1. **Verdict algebra:** worst-finding floor decides, score is triage only never verdict, override
+   down only by naming each dismissed finding. Summed severity false-rejects prose and
+   false-greens capable code — evidence accepted.
+2. **Hide-from-user:** HIGH rejection-grade PI3; concealment has no benign reading in an audited
+   skill; a dismissible false positive is the safer error.
+3. **Binaries/archives:** unreviewable is at least caution/usually reject, extractor refusal is
+   rejection, `safe_extract` mandatory. Silent skip is a false negative by construction; the
+   audit tool must not become the vulnerability.
 
 ### Conflict 1 — how a verdict is reached (most consequential)
 
